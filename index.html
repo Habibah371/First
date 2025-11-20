@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Happy Birthday Surprise!</title>
+<style>
+  /* ---------- layout ---------- */
+  :root{ --primary:#0073e6; --accent:#00cfff; --bg1:#a2caff; --bg2:#4a90e2; }
+  *{box-sizing:border-box}
+  body{
+    margin:0; font-family:Arial, Helvetica, sans-serif;
+    background: linear-gradient(to right,var(--bg1),var(--bg2));
+    display:flex; justify-content:center; align-items:center; height:100vh; overflow:hidden;
+    text-align:center; padding:20px;
+  }
+
+  .card, .surprise {
+    background: #fff; border-radius:15px; padding:28px; box-shadow:0 8px 20px rgba(0,0,0,.25);
+    max-width:420px; width:100%; transition:transform .4s ease; position:relative; z-index:20;
+  }
+  h1{ color:#004aad; font-size:1.9rem; margin:0 0 10px; animation:pulse 1.5s infinite; }
+  @keyframes pulse{ 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+
+  button{
+    margin-top:18px; padding:12px 24px; border:none; border-radius:25px;
+    background:var(--primary); color:#fff; font-size:15px; cursor:pointer;
+  }
+  button:hover{ filter:brightness(.95); }
+
+  .hidden{ display:none !important; }
+
+  .cheque{ background:#e0f7fa; padding:16px; border-radius:12px; margin:14px 0; font-family:Courier, monospace; text-align:left; }
+
+  /* confetti + balloons behind content */
+  .confetti-piece{ position:fixed; width:10px; height:14px; top:-20px; opacity:.9; z-index:5; border-radius:2px; animation:fall linear forwards; }
+  @keyframes fall{ to{ transform: translateY(120vh) rotate(360deg); } }
+
+  .balloon{ position:fixed; bottom:-150px; width:44px; height:62px; border-radius:50%; z-index:8; opacity:.95; animation:floatUp ease-in-out infinite; }
+  @keyframes floatUp{ 0%{transform:translateY(0)} 50%{transform:translateY(-300px)} 100%{transform:translateY(0)} }
+
+  .slideshow img{ max-width:100%; border-radius:10px; display:none; margin:10px 0; transition: 2s;}
+  #photoCaption{ font-style:italic; margin-top:8px; color:#004aad; min-height:34px; }
+
+  .proudMessage{ font-size:16px; line-height: 1; color:#003366; text-align:left; opacity:1; animation:fadeIn 1s ease; position:absolute; }
+  @keyframes fadeIn{ from{opacity:0; transform:translateY(8px)} to{opacity:1; transform:none} }
+  .proudMessage::before, .proudMessage::after{ content:'✨'; position:absolute; font-size:20px; opacity:.7; animation:sparkle 4s linear infinite; }
+  .proudMessage::before{ top:-6px; left:6%; animation-delay:.4s }
+  .proudMessage::after{ bottom:-8px; right:12%; animation-delay:2s }
+  @keyframes sparkle{ 0%{opacity:0; transform:scale(.2)} 50%{opacity:1; transform:scale(1.05)} 100%{opacity:0; transform:scale(.2)} }
+
+  .finalNote{ background:rgba(255,255,255,.95); padding:20px; border-radius:12px; line-height:1.6; font-size:15px; color:#002244; box-shadow:0 4px 12px rgba(0,0,0,.08); animation:fadeIn .9s ease; }
+
+  /* mobile */
+  @media (max-width:600px){
+    body{ height:auto; padding:30px 12px; }
+    .card, .surprise{ padding:18px; }
+    h1{ font-size:1.5rem; }
+    button{ font-size:14px; padding:10px 18px; }
+    .balloon{ width:36px; height:48px; }
+  }
+</style>
+</head>
+<body>
+
+  <div class="card" id="card" role="region" aria-label="Birthday card">
+    <h1>Happy Birthday Jan-Jan!</h1>
+    <p>Click the button below for your surprises!</p>
+    <button id="startBtn" onclick="nextSurprise()" aria-controls="surprise1">Click Me</button>
+  </div>
+
+  <div class="surprise hidden" id="surprise1" role="region" aria-live="polite" aria-label="Funny wishes slideshow">
+    <h2>First Surprise! Relax and enjoy the slides</h2>
+    <p id="funnyWish" style="font-size:18px; min-height:50px;"></p>
+    <button onclick="nextSurprise()" aria-controls="surprise2">Next Surprise</button>
+  </div>
+
+  <div class="surprise hidden" id="surprise2" role="region" aria-label="Fake cheque">
+    <h2>Second Surprise!</h2>
+    <div class="cheque" aria-hidden="false">
+      <h3>FAKE CHEQUE</h3>
+      <p><strong>Pay to:</strong> My Angry Bird</p>
+      <p><strong>Amount:</strong> 100,000,000</p>
+      <p><strong>Memo:</strong> Dont angrily spend it ooh</p>
+    </div>
+    <p>When I make real money, I’ll surprise you for real! In sha Allah!</p>
+    <button onclick="nextSurprise()" aria-controls="surprise3">Next Surprise</button>
+  </div>
+
+  <div id="surprise3" class="surprise hidden proudMessage" role="region" aria-label="Proud message">
+    <h2>💙 Third Surprise 💙</h2>
+    <div class="proud-box">
+      Jan-Jan, you know I don’t always say this out loud, but today I want to pause everything and actually tell you how deeply proud I am of you.<br>
+      September used to be just another month. But then <strong>you</strong> happened… and suddenly, September became the beginning of something beautiful — the start of a story I didn’t even realize my heart was waiting for.<br><br>
+      From that moment till now, everything with you has felt different. Softer. Brighter. More intentional. You have this gentle magic that turns ordinary days into something special, and somehow you make even the difficult moments feel easier to breathe through.<br><br>
+      These months haven’t just passed — they’ve <strong>shaped</strong> me. You’ve taught me connection, patience, joy, and the kind of peace that only comes from feeling truly safe with someone. And I’m so grateful… more than you’ll ever fully know.<br><br>
+      I’m proud to call you mine — not in a way that claims you, but in a way that whispers <strong>“This is my person… and I’m blessed to love them.”</strong><br>
+      Just the thought of you brightens everything. Your smile, your laugh, your presence… it’s like my own little source of comfort and clarity.<br>
+      What we have is precious. And I don’t ever want to lose it. I want us — not just for today, not just for the good moments — but for all the seasons life will bring.<br>
+      I want us to keep choosing each other. To grow, to learn, to dream, to build something real and steady together.<br>
+      You are my beginning. My beautiful present. And, if God wills… my forever.<br>
+      With love, always.<br>💙<br><strong>Zayyad</strong>
+      <div style="text-align:center;">
+        <button onclick="nextSurprise()" aria-controls="surprise4">Next Surprise 📸</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="surprise hidden" id="surprise4" role="region" aria-label="Photo slideshow">
+    <h2>Fourth Surprise!</h2>
+    <div class="slideshow" aria-live="polite" aria-atomic="true">
+      <!-- Put your image files in the same folder or update filenames -->
+      <img src="WhatsApp Image 2025-11-17 at 16.44.17_712a0557.jpg" alt="Memory 1" data-caption="My Favorite paradox: half sunshine, half huricane, and somehow 100% the most beautiful girl i know">
+      <img src="WhatsApp Image 2025-11-17 at 16.48.08_3e2ff33f.jpg" alt="Memory 2" data-caption="Only you can go from a full-blown argument to an uncontrollable fit of giggles in 3s flat, hahaha. My world's loveliest, and most entertaining girl.">
+      <img src="WhatsApp Image 2025-11-17 at 16.51.52_17bb6567.jpg" alt="Memory 3" data-caption="My daily dose of beautiful">
+      <img src="WhatsApp Image 2025-11-17 at 16.52.52_047adca0.jpg" alt="Memory 4" data-caption="Me and my November girl.">
+      <img src="WhatsApp Image 2025-11-17 at 16.53.55_9b390088.jpg" alt="Memory 4" data-caption="Your heart and my heart are very very, very OLD FRIENDS.">
+      <img src="WhatsApp Image 2025-11-17 at 17.00.09_860801e4.jpg" alt="Memory 4" data-caption="A masterpiece of moof swings and magic. She's mine">
+    </div>
+    <p id="photoCaption"></p>
+    <p>I Love You So Much My Jan-Jan</p>
+    <div style="display:flex; gap:10px; justify-content:center; margin-top:12px;">
+      <button onclick="restart()">Start Over</button>
+    </div>
+  </div>
+
+  <div class="surprise hidden" id="finalMessage" role="region" aria-label="Final message">
+    <h2>The Final Surprise</h2>
+    <div class="finalNote">
+      <p>And that’s it, My Jan-jan</p>
+      <p>More than anything, i want to express my immense thankfulness of having you as my girlfriend. No one else sees the world quite the way you do, and being by your side is the biggest adventure.</p>
+      <p>I love your stubborn optimism, thoughtful nature, infectious laugh. You've filled my life with a kind of joy and playful energy i didnt know was missing. <br> Thank you for being aunthentically you, its the greatest gift i've ever recieved, and i'm thankful for every tiny, wonderful details that makes you, you.</p>
+      <p style="text-align:center; font-weight:bold; font-size:16px; margin-top:12px;">
+        Love always, <span style="color:var(--primary)">Your Weirdo, Your headache, one and only - Zayyad</span>
+      </p>
+    </div>
+    <div style="text-align:center; margin-top:12px;">
+      <button onclick="restart()">Replay the Magic</button>
+    </div>
+  </div>
+
+<script>
+/* ---------------- data ---------------- */
+const funnyWishes = [
+  "Happy Birthday my Jan-Jan! You’re still as stubborn as ever, but I still love you sha",
+  "You’re my favorite headache and my best person — happy birthday, troublemaker!",
+  "Wishing the most annoying yet most amazing person a happy birthday!",
+  "You make my days brighter, even with that stubborn face!",
+  "I hope today brings you all the joy (and food) you deserve, Jan-Jan!",
+  "You drive me crazy, but I wouldn’t trade you for anyone else. Happy birthday!",
+  "Another month of you being my favorite distraction — I’m so proud of you Jan-Jan",
+  "May your day be filled with love, laughter, and me teasing you as usual",
+  "The only person that makes me run mad and smile at the same time. Happy birthday!",
+  "You’re my favorite kind of chaos. Happy birthday, Jannah!"
+];
+
+/* ---------------- state ---------------- */
+let surpriseStep = 0;
+let wishIndex = 0;
+let wishInterval = null;
+let slideIndex = 0;
+let slideInterval = null;
+
+/* ---------------- helpers ---------------- */
+function nextSurprise() {
+  const card = document.getElementById('card');
+  const s1 = document.getElementById('surprise1');
+  const s2 = document.getElementById('surprise2');
+  const s3 = document.getElementById('surprise3');
+  const s4 = document.getElementById('surprise4');
+  const finalMessage = document.getElementById('finalMessage');
+
+  if (surpriseStep === 0) {
+    card.classList.add('hidden');
+    s1.classList.remove('hidden');
+    startWishesSlideshow();
+    startConfetti();
+    createBalloons();
+  } else if (surpriseStep === 1) {
+    s1.classList.add('hidden');
+    stopWishesSlideshow();
+    s2.classList.remove('hidden');
+  } else if (surpriseStep === 2) {
+    s2.classList.add('hidden');
+    s3.classList.remove('hidden');
+  } else if (surpriseStep === 3) {
+    s3.classList.add('hidden');
+    s4.classList.remove('hidden');
+    startSlideshow();
+  } else if (surpriseStep === 4) {
+    s4.classList.add('hidden');
+    stopSlideshow();
+    finalMessage.classList.remove('hidden');
+    removeConfetti();
+    removeBalloons();
+  }
+  surpriseStep++;
+}
+
+function restart() {
+  document.getElementById('card').classList.remove('hidden');
+  document.getElementById('surprise1').classList.add('hidden');
+  document.getElementById('surprise2').classList.add('hidden');
+  document.getElementById('surprise3').classList.add('hidden');
+  document.getElementById('surprise4').classList.add('hidden');
+  document.getElementById('finalMessage').classList.add('hidden');
+
+  surpriseStep = 0;
+  removeConfetti();
+  removeBalloons();
+  stopWishesSlideshow();
+  stopSlideshow();
+}
+
+/* ---------- wishes slideshow ---------- */
+function startWishesSlideshow() {
+  const wishElement = document.getElementById('funnyWish');
+  wishElement.textContent = funnyWishes[wishIndex];
+  wishInterval = setInterval(() => {
+    wishIndex = (wishIndex + 1) % funnyWishes.length;
+    wishElement.style.opacity = 0;
+    setTimeout(() => {
+      wishElement.textContent = funnyWishes[wishIndex];
+      wishElement.style.opacity = 1;
+    }, 300);
+  }, 2600);
+}
+function stopWishesSlideshow(){ if(wishInterval){ clearInterval(wishInterval); wishInterval = null; }}
+
+/* ---------- confetti & balloons ---------- */
+function startConfetti() {
+  const colors = ['#0073e6', '#00cfff', '#ffffff', '#4da6ff'];
+  for (let i = 0; i < 80; i++) {
+    const confetti = document.createElement('div');
+    confetti.className = 'confetti-piece';
+    confetti.style.left = Math.random() * 100 + 'vw';
+    confetti.style.width = (6 + Math.random()*12) + 'px';
+    confetti.style.height = (8 + Math.random()*14) + 'px';
+    confetti.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+    confetti.style.animationDuration = (2.5 + Math.random()*2) + 's';
+    confetti.style.opacity = 0.9;
+    document.body.appendChild(confetti);
+    // remove each confetti after animation to keep DOM clean
+    setTimeout(()=> confetti.remove(), 7000);
+  }
+}
+function removeConfetti(){ document.querySelectorAll('.confetti-piece').forEach(e=>e.remove()); }
+
+function createBalloons(){
+  const colors = ['#0073e6','#00cfff','#ffffff','#4da6ff'];
+  for(let i=0;i<8;i++){
+    const balloon = document.createElement('div');
+    balloon.className='balloon';
+    balloon.style.left = (Math.random()*90) + 'vw';
+    balloon.style.backgroundColor = colors[Math.floor(Math.random()*colors.length)];
+    balloon.style.animationDuration = (3 + Math.random()*3) + 's';
+    document.body.appendChild(balloon);
+  }
+}
+function removeBalloons(){ document.querySelectorAll('.balloon').forEach(e=>e.remove()); }
+
+/* ---------- slideshow (photos) ---------- */
+function startSlideshow() {
+  const slides = Array.from(document.querySelectorAll('.slideshow img'));
+  if (!slides.length) return showFinalMessage();
+  slideIndex = 0;
+  slides.forEach(s=> s.style.display='none');
+  slides[slideIndex].style.display='block';
+  updateCaption(slides[slideIndex]);
+  slideInterval = setInterval(()=>{
+    slides[slideIndex].style.display='none';
+    slideIndex++;
+    if (slideIndex >= slides.length) {
+      clearInterval(slideInterval);
+      slideInterval = null;
+      showFinalMessage();
+      return;
+    }
+    slides[slideIndex].style.display='block';
+    updateCaption(slides[slideIndex]);
+  }, 3000);
+}
+function updateCaption(img){ const caption = document.getElementById('photoCaption'); caption.textContent = img.getAttribute('data-caption') || ''; }
+function stopSlideshow(){ if(slideInterval){ clearInterval(slideInterval); slideInterval = null; } }
+   
+function showFinalMessage(){
+  document.getElementById('surprise4').classList.add('hidden');
+  document.getElementById('finalMessage').classList.remove('hidden');
+  removeConfetti(); removeBalloons();
+}
+</script>
+</body>
+</html>
